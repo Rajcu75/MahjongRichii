@@ -1,0 +1,342 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AkagsiMahjong.ViewModels"
+        xmlns:views="using:AkagsiMahjong.Views"
+        xmlns:controls="using:AkagsiMahjong.Controls"
+        xmlns:models="using:AkagsiMahjong.Models"
+        x:Class="AkagsiMahjong.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:CompileBindings="True"
+        Title="Akagsi Mahjong — MVVM Edition"
+        Width="1366" Height="820"
+        MinWidth="1024" MinHeight="680">
+  <Grid Background="{DynamicResource TableSurfaceBrush}">
+    <!-- 1. Main Menu View (with Difficulty Level & Format Selection) -->
+    <views:MainMenuView IsVisible="{Binding IsMainMenuVisible}" />
+
+    <!-- 2. Active Mahjong Gameplay View -->
+    <Grid IsVisible="{Binding IsGameVisible}">
+      <!-- Hardware-accelerated, frame-rate-capped SkiaSharp Mahjong board -->
+      <controls:MahjongTableCanvas x:Name="BoardCanvas" />
+
+      <!-- Perimeter HUD Rail, Discard Rivers, Compass & South Player Hand -->
+      <DockPanel Margin="16" LastChildFill="True">
+        <!-- Top HUD Bar -->
+        <Border DockPanel.Dock="Top"
+                Background="{DynamicResource PanelSurfaceBrush}"
+                BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="14,8">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+              <TextBlock Text="{Binding Game.RoundLabel}"
+                         FontWeight="Bold"
+                         Foreground="{DynamicResource AccentPrimaryBrush}" />
+              <TextBlock Text="{Binding Game.WallRemaining, StringFormat='Wall {0}'}"
+                         Foreground="{DynamicResource PrimaryTextBrush}" />
+              <TextBlock Text="{Binding Game.DifficultyBadge}"
+                         FontWeight="SemiBold"
+                         Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBlock Text="{Binding Settings.FpsCapDisplay}"
+                         Foreground="{DynamicResource SecondaryTextBrush}" />
+              <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <TextBlock Text="Dora:" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+                <Image Source="{Binding Game.DoraIndicatorCode, Converter={StaticResource TileBitmapConverter}}"
+                       Width="24" Height="34" Stretch="Uniform" />
+              </StackPanel>
+            </StackPanel>
+
+            <TextBlock Grid.Column="1"
+                       Text="{Binding Game.StatusMessage}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource PrimaryTextBrush}" />
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+              <Button Content="Settings" Command="{Binding OpenSettingsCommand}" />
+              <Button Content="Pause" Command="{Binding Game.TogglePauseCommand}" />
+              <Button Content="Main Menu" Command="{Binding ReturnToMainMenuCommand}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- South Hand Rack + Action Bar (Riichi / Tsumo / Ron / Shanten) -->
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,6,0,4">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+            <Border IsVisible="{Binding Settings.ShowShantenHint}"
+                    Background="{DynamicResource PanelSurfaceBrush}"
+                    BorderBrush="{DynamicResource SubtleBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="10,5">
+              <TextBlock Text="{Binding Game.ShantenText}"
+                         FontWeight="SemiBold"
+                         FontSize="12"
+                         Foreground="{DynamicResource AccentPrimaryBrush}" />
+            </Border>
+
+            <Button Content="RIICHI (-1000)"
+                    IsVisible="{Binding Game.CanDeclareRiichi}"
+                    Command="{Binding Game.DeclareRiichiCommand}"
+                    Background="{DynamicResource AccentPrimaryBrush}"
+                    Foreground="{DynamicResource AccentPrimaryTextBrush}"
+                    FontWeight="Bold"
+                    Padding="14,6" />
+
+            <Button Content="TSUMO! WIN"
+                    IsVisible="{Binding Game.CanDeclareTsumo}"
+                    Command="{Binding Game.DeclareTsumoCommand}"
+                    Background="{DynamicResource DangerBrush}"
+                    Foreground="#FFFFFF"
+                    FontWeight="Bold"
+                    Padding="16,6" />
+
+            <Button Content="RON! WIN"
+                    IsVisible="{Binding Game.CanDeclareRon}"
+                    Command="{Binding Game.DeclareRonCommand}"
+                    Background="{DynamicResource DangerBrush}"
+                    Foreground="#FFFFFF"
+                    FontWeight="Bold"
+                    Padding="16,6" />
+
+            <Button Content="Pass"
+                    IsVisible="{Binding Game.CanDeclareRon}"
+                    Command="{Binding Game.PassRonCommand}"
+                    Padding="12,6" />
+          </StackPanel>
+
+          <Border HorizontalAlignment="Center"
+                  Padding="10,8"
+                  CornerRadius="10"
+                  Background="{DynamicResource PanelSurfaceBrush}"
+                  BorderBrush="{DynamicResource SubtleBorderBrush}"
+                  BorderThickness="1">
+            <ItemsControl ItemsSource="{Binding Game.SouthHandItems}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="4" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:HandTileItem">
+                  <Button Width="56"
+                          Height="78"
+                          Padding="0"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          Command="{Binding DiscardCommand}"
+                          CommandParameter="{Binding Tile}"
+                          ToolTip.Tip="{Binding Tile.Code}">
+                    <Grid>
+                      <Image Source="{Binding Tile.Code, Converter={StaticResource TileBitmapConverter}}"
+                             Stretch="Uniform" />
+                      <Ellipse IsVisible="{Binding Tile.IsRedFive}"
+                               Width="8" Height="8"
+                               Fill="#C62828"
+                               Stroke="#FFFFFF"
+                               StrokeThickness="1"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Bottom"
+                               Margin="0,0,5,6" />
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+        </StackPanel>
+
+        <!-- Center Table Area: 4 Discard Rivers + Center Compass -->
+        <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,Auto,*" Margin="8,10">
+          <!-- North Discard River -->
+          <ItemsControl Grid.Row="0" Grid.Column="1"
+                        ItemsSource="{Binding Game.NorthDiscards}"
+                        HorizontalAlignment="Center"
+                        MaxWidth="300"
+                        Margin="0,0,0,8">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:DiscardEntry">
+                <Image Source="{Binding Tile.Code, Converter={StaticResource TileBitmapConverter}}"
+                       Width="34" Height="46" Margin="1" Stretch="Uniform" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- West Discard River -->
+          <ItemsControl Grid.Row="1" Grid.Column="0"
+                        ItemsSource="{Binding Game.WestDiscards}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        MaxWidth="216"
+                        Margin="0,0,12,0">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:DiscardEntry">
+                <Image Source="{Binding Tile.Code, Converter={StaticResource TileBitmapConverter}}"
+                       Width="34" Height="46" Margin="1" Stretch="Uniform" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- Center Compass Scoreboard -->
+          <Border Grid.Row="1" Grid.Column="1"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Width="330"
+                  Padding="14"
+                  CornerRadius="10"
+                  Background="{DynamicResource CardSurfaceBrush}"
+                  BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                  BorderThickness="1.2">
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding Game.NorthAiName, StringFormat='W · {0}'}" Foreground="{DynamicResource PrimaryTextBrush}" />
+                <TextBlock Grid.Column="1" Text="{Binding Game.NorthScore}" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" />
+              </Grid>
+              <Grid ColumnDefinitions="*,Auto,16,*,Auto">
+                <TextBlock Grid.Column="0" Text="{Binding Game.WestAiName, StringFormat='N · {0}'}" Foreground="{DynamicResource SecondaryTextBrush}" />
+                <TextBlock Grid.Column="1" Text="{Binding Game.WestScore}" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" />
+                <TextBlock Grid.Column="3" Text="{Binding Game.EastAiName, StringFormat='S · {0}'}" Foreground="{DynamicResource SecondaryTextBrush}" />
+                <TextBlock Grid.Column="4" Text="{Binding Game.EastScore}" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" />
+              </Grid>
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="E · You" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                <TextBlock Grid.Column="1" Text="{Binding Game.PlayerScore}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+              </Grid>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16" Margin="0,4,0,0">
+                <TextBlock Text="{Binding Game.RiichiSticks, StringFormat='Riichi Pots: {0}'}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" />
+                <TextBlock Text="{Binding Game.HonbaCount, StringFormat='Honba: {0}'}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <!-- East Discard River -->
+          <ItemsControl Grid.Row="1" Grid.Column="2"
+                        ItemsSource="{Binding Game.EastDiscards}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        MaxWidth="216"
+                        Margin="12,0,0,0">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:DiscardEntry">
+                <Image Source="{Binding Tile.Code, Converter={StaticResource TileBitmapConverter}}"
+                       Width="34" Height="46" Margin="1" Stretch="Uniform" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- South Discard River -->
+          <ItemsControl Grid.Row="2" Grid.Column="1"
+                        ItemsSource="{Binding Game.SouthDiscards}"
+                        HorizontalAlignment="Center"
+                        MaxWidth="300"
+                        Margin="0,8,0,0">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:DiscardEntry">
+                <Image Source="{Binding Tile.Code, Converter={StaticResource TileBitmapConverter}}"
+                       Width="34" Height="46" Margin="1" Stretch="Uniform" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+      </DockPanel>
+
+      <!-- Round Result Overlay -->
+      <Grid IsVisible="{Binding Game.IsRoundOver}" Background="#B8000000">
+        <Border Width="440"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Padding="24"
+                CornerRadius="12"
+                Background="{DynamicResource PanelSurfaceBrush}"
+                BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                BorderThickness="1.5">
+          <StackPanel Spacing="14">
+            <TextBlock Text="{Binding Game.RoundSummaryTitle}"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource AccentPrimaryBrush}" />
+            <TextBlock Text="{Binding Game.RoundSummaryDetails}"
+                       FontSize="13"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource PrimaryTextBrush}" />
+            <Button Content="Deal Next Round"
+                    Command="{Binding Game.NextRoundCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Height="42"
+                    Background="{DynamicResource AccentPrimaryBrush}"
+                    Foreground="{DynamicResource AccentPrimaryTextBrush}"
+                    FontWeight="Bold" />
+            <Button Content="Return to Main Menu"
+                    Command="{Binding ReturnToMainMenuCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Pause Menu Overlay -->
+      <Grid IsVisible="{Binding Game.IsPaused}" Background="#B8000000">
+        <Border Width="340"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Padding="24"
+                CornerRadius="12"
+                Background="{DynamicResource PanelSurfaceBrush}"
+                BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                BorderThickness="1.5">
+          <StackPanel Spacing="12">
+            <TextBlock Text="MATCH PAUSED"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource AccentPrimaryBrush}" />
+            <Button Content="Resume Match"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding Game.TogglePauseCommand}"
+                    Background="{DynamicResource AccentPrimaryBrush}"
+                    Foreground="{DynamicResource AccentPrimaryTextBrush}"
+                    FontWeight="Bold" />
+            <Button Content="Settings &amp; Accessibility"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding OpenSettingsCommand}" />
+            <Button Content="Return to Main Menu"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding ReturnToMainMenuCommand}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- 3. Settings Modal Overlay -->
+    <views:SettingsView IsVisible="{Binding IsSettingsOpen}" />
+  </Grid>
+</Window>

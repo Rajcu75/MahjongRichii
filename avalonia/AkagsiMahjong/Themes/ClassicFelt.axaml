@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Classic Tournament Green Felt & Mahogany Theme -->
+  <SolidColorBrush x:Key="TableSurfaceBrush" Color="#0E4A32" />
+  <SolidColorBrush x:Key="PanelSurfaceBrush" Color="#14221C" />
+  <SolidColorBrush x:Key="CardSurfaceBrush" Color="#0A2A1D" />
+  <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F6F1E3" />
+  <SolidColorBrush x:Key="SecondaryTextBrush" Color="#CBBDA0" />
+  <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#D99B38" />
+  <SolidColorBrush x:Key="AccentPrimaryTextBrush" Color="#18110A" />
+  <SolidColorBrush x:Key="AccentFocusBrush" Color="#FACC15" />
+  <SolidColorBrush x:Key="SubtleBorderBrush" Color="#3AE8D5A3" />
+  <SolidColorBrush x:Key="TileFaceBrush" Color="#FAF7EF" />
+  <SolidColorBrush x:Key="TileBorderBrush" Color="#2C241B" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#DC3545" />
+</ResourceDictionary>

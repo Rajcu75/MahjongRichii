@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- WCAG AAA High-Contrast Light Theme for Avalonia Windows & Linux -->
+  <SolidColorBrush x:Key="TableSurfaceBrush" Color="#F4F4F0" />
+  <SolidColorBrush x:Key="PanelSurfaceBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="CardSurfaceBrush" Color="#F2F2EC" />
+  <SolidColorBrush x:Key="PrimaryTextBrush" Color="#000000" />
+  <SolidColorBrush x:Key="SecondaryTextBrush" Color="#222222" />
+  <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#0033CC" />
+  <SolidColorBrush x:Key="AccentPrimaryTextBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="AccentFocusBrush" Color="#0033CC" />
+  <SolidColorBrush x:Key="SubtleBorderBrush" Color="#FF000000" />
+  <SolidColorBrush x:Key="TileFaceBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="TileBorderBrush" Color="#000000" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#B00020" />
+</ResourceDictionary>

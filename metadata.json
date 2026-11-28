@@ -1,0 +1,6 @@
+{
+  "name": "Akagsi Mahjong — MVVM Edition",
+  "description": "Cross-platform Riichi Mahjong with MVVM state architecture, frame-rate capped rendering, high-contrast accessibility themes, complete Yaku/Yakuman scoring, and multi-tier AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

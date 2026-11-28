@@ -1,0 +1,187 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AkagsiMahjong.ViewModels"
+             xmlns:models="using:AkagsiMahjong.Models"
+             x:Class="AkagsiMahjong.Views.MainMenuView"
+             x:DataType="vm:MainWindowViewModel"
+             x:CompileBindings="True">
+  <Grid Background="{DynamicResource TableSurfaceBrush}">
+    <Border Margin="16"
+            CornerRadius="12"
+            BorderBrush="{DynamicResource SubtleBorderBrush}"
+            BorderThickness="1">
+      <Grid ColumnDefinitions="*,*" MaxWidth="1120" Margin="48,32">
+        <!-- Left Column: Title Lockup, Difficulty Selector & Start CTA -->
+        <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="20" MaxWidth="440">
+          <StackPanel Spacing="6">
+            <TextBlock Text="AKAGSI MAHJONG"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       LetterSpacing="2"
+                       Foreground="{DynamicResource PrimaryTextBrush}" />
+            <TextBlock Text="Cross-Platform Riichi Mahjong · MVVM &amp; Frame-Paced SkiaSharp"
+                       FontSize="13"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource SecondaryTextBrush}" />
+          </StackPanel>
+
+          <!-- AI Difficulty Selection Cards -->
+          <StackPanel Spacing="8">
+            <TextBlock Text="AI DIFFICULTY LEVEL"
+                       FontSize="11"
+                       FontWeight="Bold"
+                       LetterSpacing="1.2"
+                       Foreground="{DynamicResource AccentPrimaryBrush}" />
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+              <Button Grid.Column="0"
+                      Content="Easy · Novice"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Padding="10,10"
+                      Command="{Binding Settings.SelectDifficultyCommand}"
+                      CommandParameter="{x:Static models:AiDifficulty.Easy}"
+                      Background="{DynamicResource CardSurfaceBrush}"
+                      Foreground="{DynamicResource PrimaryTextBrush}"
+                      BorderBrush="{DynamicResource SubtleBorderBrush}" />
+              <Button Grid.Column="1"
+                      Content="Normal · Club"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Padding="10,10"
+                      Command="{Binding Settings.SelectDifficultyCommand}"
+                      CommandParameter="{x:Static models:AiDifficulty.Normal}"
+                      Background="{DynamicResource CardSurfaceBrush}"
+                      Foreground="{DynamicResource PrimaryTextBrush}"
+                      BorderBrush="{DynamicResource SubtleBorderBrush}" />
+              <Button Grid.Column="2"
+                      Content="Hard · Master"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Padding="10,10"
+                      Command="{Binding Settings.SelectDifficultyCommand}"
+                      CommandParameter="{x:Static models:AiDifficulty.Hard}"
+                      Background="{DynamicResource CardSurfaceBrush}"
+                      Foreground="{DynamicResource PrimaryTextBrush}"
+                      BorderBrush="{DynamicResource SubtleBorderBrush}" />
+            </Grid>
+
+            <!-- Active Difficulty Description Plaque -->
+            <Border Background="{DynamicResource PanelSurfaceBrush}"
+                    BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12,10">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding Settings.SelectedDifficultyProfile.Title}"
+                           FontWeight="Bold"
+                           FontSize="13"
+                           Foreground="{DynamicResource AccentPrimaryBrush}" />
+                <TextBlock Text="{Binding Settings.SelectedDifficultyProfile.Subtitle}"
+                           FontSize="12"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- Match Format Picker -->
+          <StackPanel Spacing="6">
+            <TextBlock Text="MATCH FORMAT"
+                       FontSize="11"
+                       FontWeight="Bold"
+                       LetterSpacing="1.2"
+                       Foreground="{DynamicResource SecondaryTextBrush}" />
+            <ComboBox ItemsSource="{Binding Settings.AvailableFormats}"
+                      SelectedItem="{Binding Settings.MatchFormat}"
+                      HorizontalAlignment="Stretch" />
+          </StackPanel>
+
+          <!-- Primary CTA & Menu Buttons -->
+          <StackPanel Spacing="10">
+            <Button Content="PLAY MATCH"
+                    Command="{Binding StartMatchCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Height="48"
+                    FontWeight="Bold"
+                    FontSize="15"
+                    Background="{DynamicResource AccentPrimaryBrush}"
+                    Foreground="{DynamicResource AccentPrimaryTextBrush}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+              <Button Grid.Column="0"
+                      Content="Settings &amp; Accessibility"
+                      Command="{Binding OpenSettingsCommand}"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Height="38"
+                      Background="{DynamicResource PanelSurfaceBrush}"
+                      Foreground="{DynamicResource PrimaryTextBrush}"
+                      BorderBrush="{DynamicResource SubtleBorderBrush}" />
+              <Button Grid.Column="1"
+                      Content="Quit Desktop App"
+                      Command="{Binding QuitApplicationCommand}"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Height="38"
+                      Background="{DynamicResource PanelSurfaceBrush}"
+                      Foreground="{DynamicResource SecondaryTextBrush}"
+                      BorderBrush="{DynamicResource SubtleBorderBrush}" />
+            </Grid>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Right Column: Quick Difficulty Summary Card -->
+        <Border Grid.Column="1"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Background="{DynamicResource CardSurfaceBrush}"
+                BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                BorderThickness="1.5"
+                CornerRadius="14"
+                Padding="28"
+                MaxWidth="420">
+          <StackPanel Spacing="16">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+              <Image Source="/Assets/Tiles/1m.png" Width="46" Height="64" Stretch="Uniform" />
+              <Image Source="/Assets/Tiles/1p.png" Width="46" Height="64" Stretch="Uniform" />
+              <Image Source="/Assets/Tiles/1s.png" Width="46" Height="64" Stretch="Uniform" />
+              <Image Source="/Assets/Tiles/C.png" Width="46" Height="64" Stretch="Uniform" />
+            </StackPanel>
+            <TextBlock Text="DIFFICULTY TIERS"
+                       FontSize="12"
+                       FontWeight="Bold"
+                       LetterSpacing="1.5"
+                       Foreground="{DynamicResource AccentPrimaryBrush}" />
+            <ItemsControl ItemsSource="{Binding Settings.AvailableDifficulties}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:DifficultyProfile">
+                  <Border Margin="0,0,0,10"
+                          Padding="12"
+                          CornerRadius="8"
+                          Background="{DynamicResource PanelSurfaceBrush}"
+                          BorderBrush="{DynamicResource SubtleBorderBrush}"
+                          BorderThickness="1">
+                    <StackPanel Spacing="3">
+                      <TextBlock Text="{Binding Title}"
+                                 FontWeight="Bold"
+                                 Foreground="{DynamicResource PrimaryTextBrush}" />
+                      <TextBlock Text="{Binding Subtitle}"
+                                 FontSize="12"
+                                 TextWrapping="Wrap"
+                                 Foreground="{DynamicResource SecondaryTextBrush}" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding Settings.FpsCapDisplay, StringFormat='Frame Rate Cap: {0} · Windows &amp; Linux'}"
+                       FontSize="11"
+                       Foreground="{DynamicResource SecondaryTextBrush}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

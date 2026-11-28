@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Midnight Slate Low-Glare Parlor Theme -->
+  <SolidColorBrush x:Key="TableSurfaceBrush" Color="#121C2D" />
+  <SolidColorBrush x:Key="PanelSurfaceBrush" Color="#111827" />
+  <SolidColorBrush x:Key="CardSurfaceBrush" Color="#0B1220" />
+  <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F1F5F9" />
+  <SolidColorBrush x:Key="SecondaryTextBrush" Color="#CBD5E1" />
+  <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#E5A93C" />
+  <SolidColorBrush x:Key="AccentPrimaryTextBrush" Color="#0F172A" />
+  <SolidColorBrush x:Key="AccentFocusBrush" Color="#38BDF8" />
+  <SolidColorBrush x:Key="SubtleBorderBrush" Color="#3A94A3B8" />
+  <SolidColorBrush x:Key="TileFaceBrush" Color="#F8FAFC" />
+  <SolidColorBrush x:Key="TileBorderBrush" Color="#1E293B" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#F43F5E" />
+</ResourceDictionary>

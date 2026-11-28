@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AkagsiMahjong.ViewModels"
+             xmlns:models="using:AkagsiMahjong.Models"
+             x:Class="AkagsiMahjong.Views.SettingsView"
+             x:DataType="vm:MainWindowViewModel"
+             x:CompileBindings="True">
+  <Grid Background="#C0000000">
+    <Border MaxWidth="560"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Background="{DynamicResource PanelSurfaceBrush}"
+            BorderBrush="{DynamicResource AccentPrimaryBrush}"
+            BorderThickness="1.5"
+            CornerRadius="12"
+            Padding="24">
+      <StackPanel Spacing="16">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Text="ACCESSIBILITY &amp; PERFORMANCE SETTINGS"
+                     FontSize="16"
+                     FontWeight="Bold"
+                     Foreground="{DynamicResource PrimaryTextBrush}"
+                     VerticalAlignment="Center" />
+          <Button Grid.Column="1"
+                  Content="Close"
+                  Command="{Binding CloseSettingsCommand}" />
+        </Grid>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="Theme (Includes WCAG AAA High-Contrast)"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource AccentPrimaryBrush}" />
+          <ComboBox ItemsSource="{Binding Settings.AvailableThemes}"
+                    SelectedItem="{Binding Settings.Theme}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="Frame Rate Cap (0 = Uncapped)"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource AccentPrimaryBrush}" />
+          <ComboBox ItemsSource="{Binding Settings.AvailableFpsCaps}"
+                    SelectedItem="{Binding Settings.FpsCap}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="Default AI Difficulty"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource AccentPrimaryBrush}" />
+          <ComboBox ItemsSource="{Binding Settings.AvailableDifficulties}"
+                    SelectedItem="{Binding Settings.SelectedDifficultyProfile}"
+                    HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="models:DifficultyProfile">
+                <TextBlock Text="{Binding Title}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+
+        <StackPanel Spacing="8">
+          <CheckBox Content="Reduced Motion"
+                    IsChecked="{Binding Settings.ReducedMotion}"
+                    Foreground="{DynamicResource PrimaryTextBrush}" />
+          <CheckBox Content="Show Shanten &amp; Waits Assistant"
+                    IsChecked="{Binding Settings.ShowShantenHint}"
+                    Foreground="{DynamicResource PrimaryTextBrush}" />
+          <CheckBox Content="Enable Tile Audio FX"
+                    IsChecked="{Binding Settings.SoundEnabled}"
+                    Foreground="{DynamicResource PrimaryTextBrush}" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+          <Button Grid.Column="0"
+                  Content="Reset Defaults"
+                  Command="{Binding Settings.ResetDefaultsCommand}" />
+          <Button Grid.Column="2"
+                  Content="Done"
+                  Command="{Binding CloseSettingsCommand}"
+                  Background="{DynamicResource AccentPrimaryBrush}"
+                  Foreground="{DynamicResource AccentPrimaryTextBrush}"
+                  FontWeight="Bold"
+                  Padding="20,8" />
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

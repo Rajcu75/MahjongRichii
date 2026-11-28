@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="midnight-slate"], [data-theme="high-contrast-dark"]) *);
+
+:root,
+[data-theme="classic-felt"] {
+  --bg-outer: #1a120d;
+  --bg-table: #0e4a32;
+  --bg-table-radial: #146343;
+  --bg-rail: #261810;
+  --bg-panel: #14221c;
+  --bg-panel-elevated: #1c3128;
+  --bg-compass: #0a2a1d;
+  --border-subtle: rgba(232, 213, 163, 0.22);
+  --border-strong: rgba(232, 213, 163, 0.48);
+  --text-primary: #f6f1e3;
+  --text-secondary: #cbbda0;
+  --text-muted: #98ad9f;
+  --accent-primary: #d99b38;
+  --accent-primary-text: #18110a;
+  --accent-secondary: #22c58b;
+  --accent-danger: #dc3545;
+  --tile-bg: #faf7ef;
+  --tile-edge: #cfc6b2;
+  --tile-back: #1c6b4b;
+  --tile-back-border: #e5d8b8;
+  --tile-border: #2c241b;
+  --suit-man: #b91c1c;
+  --suit-pin: #1d4ed8;
+  --suit-sou: #15803d;
+  --suit-honor: #92400e;
+  --focus-ring: #facc15;
+}
+
+[data-theme="midnight-slate"] {
+  --bg-outer: #090d14;
+  --bg-table: #121c2d;
+  --bg-table-radial: #1b2b44;
+  --bg-rail: #0d1420;
+  --bg-panel: #111827;
+  --bg-panel-elevated: #1f2937;
+  --bg-compass: #0b1220;
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(148, 163, 184, 0.45);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #e5a93c;
+  --accent-primary-text: #0f172a;
+  --accent-secondary: #38bdf8;
+  --accent-danger: #f43f5e;
+  --tile-bg: #f8fafc;
+  --tile-edge: #cbd5e1;
+  --tile-back: #1e3a5f;
+  --tile-back-border: #94a3b8;
+  --tile-border: #1e293b;
+  --suit-man: #dc2626;
+  --suit-pin: #2563eb;
+  --suit-sou: #16a34a;
+  --suit-honor: #b45309;
+  --focus-ring: #38bdf8;
+}
+
+[data-theme="high-contrast-dark"] {
+  --bg-outer: #000000;
+  --bg-table: #000000;
+  --bg-table-radial: #0a0a0a;
+  --bg-rail: #000000;
+  --bg-panel: #000000;
+  --bg-panel-elevated: #121212;
+  --bg-compass: #000000;
+  --border-subtle: #ffffff;
+  --border-strong: #ffe600;
+  --text-primary: #ffffff;
+  --text-secondary: #ffe600;
+  --text-muted: #e5e5e5;
+  --accent-primary: #ffe600;
+  --accent-primary-text: #000000;
+  --accent-secondary: #00f0ff;
+  --accent-danger: #ff4d4d;
+  --tile-bg: #ffffff;
+  --tile-edge: #d4d4d4;
+  --tile-back: #003399;
+  --tile-back-border: #ffe600;
+  --tile-border: #000000;
+  --suit-man: #b30000;
+  --suit-pin: #002db3;
+  --suit-sou: #006622;
+  --suit-honor: #000000;
+  --focus-ring: #00f0ff;
+}
+
+[data-theme="high-contrast-light"] {
+  --bg-outer: #ffffff;
+  --bg-table: #f4f4f0;
+  --bg-table-radial: #ffffff;
+  --bg-rail: #e8e8e2;
+  --bg-panel: #ffffff;
+  --bg-panel-elevated: #f2f2ec;
+  --bg-compass: #ffffff;
+  --border-subtle: #000000;
+  --border-strong: #000000;
+  --text-primary: #000000;
+  --text-secondary: #111111;
+  --text-muted: #222222;
+  --accent-primary: #0033cc;
+  --accent-primary-text: #ffffff;
+  --accent-secondary: #006622;
+  --accent-danger: #b00020;
+  --tile-bg: #ffffff;
+  --tile-edge: #cccccc;
+  --tile-back: #002266;
+  --tile-back-border: #000000;
+  --tile-border: #000000;
+  --suit-man: #b00020;
+  --suit-pin: #002699;
+  --suit-sou: #005c1f;
+  --suit-honor: #000000;
+  --focus-ring: #0033cc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-outer);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-surface {
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    var(--bg-table-radial) 0%,
+    var(--bg-table) 72%,
+    var(--bg-outer) 100%
+  );
+}
+
+.tile-shadow {
+  box-shadow:
+    0 3px 0 var(--tile-edge),
+    0 5px 10px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="high-contrast-dark"] .tile-shadow,
+[data-theme="high-contrast-light"] .tile-shadow {
+  box-shadow: 0 2px 0 var(--tile-border);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
